@@ -24,6 +24,18 @@ import { RechercheResultsComponent } from './recherche-results/recherche-results
 
 @NgModule({
   declarations: [
+  ],
+  imports: [
+    RechercheResultsComponent,
+    PageNotFoundComponent,
+    BrowserModule,
+    AppRoutingModule,
+    //formuaire
+    //formuaire
+    ReactiveFormsModule,
+    //Nav'Recherche'
+    FormsModule,
+    ListeArtisansComponent,
     AppComponent,
     HomeComponent,
     HeaderComponent,
@@ -31,27 +43,14 @@ import { RechercheResultsComponent } from './recherche-results/recherche-results
     MentionsLegalesComponent,
     AccessibilitesComponent,
     CookiesComponent,
-    DonneesPersonnellesComponent,
-    BatimentComponent,
     ServicesComponent,
+    BatimentComponent,
     FabricationComponent,
+    DonneesPersonnellesComponent,
     AlimentaireComponent,
     TopArtisanPipe,
-    DetailArtisanComponent,
-    ListeArtisansComponent,
-    PageNotFoundComponent,
-    RechercheResultsComponent,
-
+    DetailArtisanComponent
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    //formuaire
-    ReactiveFormsModule,
-    //Nav'Recherche'
-    FormsModule
-  ],
-  providers: [ArtisansDataServiceService],
-  bootstrap: [AppComponent]
+  providers: [ArtisansDataServiceService]
 })
 export class AppModule { }
