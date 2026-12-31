@@ -1,15 +1,15 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-            <img src="../../assets/image/Logo.png" alt="Logo" class="d-inline-block align-text-top">
+        <a class="navbar-brand" routerLink="/">
+            <img src="../../assets/image/Logo.png" alt="Trouve ton artisan – Accueil" class="d-inline-block align-text-top">
           </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Ouvrir ou fermer le menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" [routerLink]="['/']">Accueil</a>
+            <a class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" ariaCurrentWhenActive="page" [routerLink]="['/']">Accueil</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" [routerLink]="['artisans']">Les artisans</a>
@@ -26,9 +26,9 @@
               </ul>
           </li>
         </ul>
-        <form class="d-flex" role="search" (submit)="onSearch()">
-          <input class="form-control me-2" type="search" placeholder="Rechercher un artisan" aria-label="Search" [(ngModel)]="searchQuery" name="searchQuery">
-          <button class="btn btn-outline-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <form class="d-flex" role="search" (ngSubmit)="onSearch()">
+          <input class="form-control me-2" type="search" placeholder="Rechercher un artisan" aria-label="Rechercher un artisan" [(ngModel)]="searchQuery" name="searchQuery">
+          <button class="btn btn-outline-primary" type="submit" aria-label="Rechercher"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
         </form>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { artisan, ArtisansDataServiceService } from '../artisans-data-service.se
 
 
 @Component({
+  standalone: false,
   selector: 'app-liste-artisans',
   templateUrl: './liste-artisans.component.html',
   styleUrl: './liste-artisans.component.scss'

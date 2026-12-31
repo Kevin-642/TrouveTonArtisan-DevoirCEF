@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { artisan, ArtisansDataServiceService } from '../artisans-data-service.service';
 
 @Component({
+  standalone: false,
   selector: 'app-fabrication',
   templateUrl: './fabrication.component.html',
   styleUrl: './fabrication.component.scss'

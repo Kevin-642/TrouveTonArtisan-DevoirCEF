@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { artisan } from './artisans-data-service.service';
 
 @Pipe({
+  standalone: false,
   name: 'topArtisan'
 })
 export class TopArtisanPipe implements PipeTransform {

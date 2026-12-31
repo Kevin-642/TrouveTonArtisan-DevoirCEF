@@ -3,9 +3,20 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { artisan, ArtisansDataServiceService } from '../artisans-data-service.service';
 //Formulaire
-import { FormBuilder, FormGroup, Validator, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ValidatorFn } from '@angular/forms';
+
+function trimmedLength(min: number): ValidatorFn {
+  return control => {
+    const value = control.value?.trim() ?? '';
+    if (!value) return { required: true };
+    return value.length < min
+      ? { minlength: { requiredLength: min, actualLength: value.length } }
+      : null;
+  };
+}
 
 @Component({
+  standalone: false,
   selector: 'app-detail-artisan',
   templateUrl: './detail-artisan.component.html',
   styleUrl: './detail-artisan.component.scss'
@@ -26,9 +37,9 @@ export class DetailArtisanComponent implements OnInit{
 
       //form
       this.contactForm = this.fb.group({
-        name: ['',[Validators.required,Validators.minLength(3)]],
-        subject: ['',[Validators.required, Validators.minLength(5)]],
-        message: ['',[Validators.required, Validators.minLength(10)]]
+        name: ['',[trimmedLength(3)]],
+        subject: ['',[trimmedLength(5)]],
+        message: ['',[trimmedLength(10)]]
       });
     }
     ngOnInit() {
@@ -45,14 +56,15 @@ export class DetailArtisanComponent implements OnInit{
     }
     //form
     onSubmit(): void {
-      this.submitted = true ;
+      this.successMessage = '';
+      this.submitted = true;
       //verifie si le formulaire est valide
       if (this.contactForm.invalid) {
         this.errorMessage = 'Veuillez remplir tous les champs correctement.';
         return;
       }
       //simuler l'envoie dun mail
-      this.successMessage = 'Message envoyé avec succès';
+      this.successMessage = 'Simulation réussie. Aucun message envoyé.';
       this.errorMessage = '';
       this.contactForm.reset();
       this.submitted = false;

@@ -5,15 +5,12 @@ import { Router } from '@angular/router';
 import { artisan, ArtisansDataServiceService } from '../artisans-data-service.service';
 
 @Component({
+  standalone: false,
   selector: 'app-recherche-results',
   templateUrl: './recherche-results.component.html',
   styleUrl: './recherche-results.component.scss'
 })
 export class RechercheResultsComponent implements OnInit {
-viewDetails(arg0: string, string: any) {
-throw new Error('Method not implemented.');
-}
-  artisans: artisan[] = [];
   searchQuery: string = '';
   filteredArtisans: artisan[] = [];
 
@@ -29,12 +26,9 @@ throw new Error('Method not implemented.');
     }
 
     performSearch(): void {
-      if (this.searchQuery) {
-        this.ArtisansDataServices.searchArtisans(this.searchQuery).subscribe((data: artisan[]) => {
-          this.artisans = data;
-          this.filteredArtisans = data ;
-        });
-      }
+      this.ArtisansDataServices.searchArtisans(this.searchQuery).subscribe(data => {
+        this.filteredArtisans = data;
+      });
     }
     viewsDetails(id: string): void {
       this.router.navigate(['/artisan',id]);

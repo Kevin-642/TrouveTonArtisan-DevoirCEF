@@ -1,3 +1,4 @@
+import { AppModule } from '../app.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ServicesComponent } from './services.component';
@@ -7,9 +8,7 @@ describe('ServicesComponent', () => {
   let fixture: ComponentFixture<ServicesComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ServicesComponent]
-    })
+    await TestBed.configureTestingModule({ imports: [AppModule] })
     .compileComponents();
     
     fixture = TestBed.createComponent(ServicesComponent);

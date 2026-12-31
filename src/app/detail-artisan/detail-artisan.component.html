@@ -8,7 +8,7 @@
                     <p class="card-text">Spécialité : {{artisan.specialty}}</p>
                     <p class="card-text">Localisation : {{artisan.location}}</p>
                     <p class="text-start propos">A propos : {{artisan.about}}</p>
-                    <p *ngIf="artisan.website"> <i class="fa-solid fa-globe"></i><a [href]="artisan.website" target="_blank">{{artisan.website}}</a></p>
+                    <p *ngIf="artisan.website"> <i class="fa-solid fa-globe"></i><a [href]="artisan.website" target="_blank" rel="noopener noreferrer">{{artisan.website}}</a></p>
                     <p *ngIf="!artisan.website">Aucun site web disponible pour cet artisan</p>
                 </div>
             </div>
@@ -22,9 +22,10 @@
         </ng-template>
 
         <!-- Formulaire de contact -->
-         <div class="formulaire d-flex justify-content-center mt-4">
+         <div *ngIf="artisan" class="formulaire d-flex justify-content-center mt-4">
             <div class="card w-100 p-3 mb-2" style="max-width: 1080px;">
                 <h2 class="text-center">Formulaire de Contact</h2>
+                <p class="text-center">Démonstration pédagogique sans envoi de message.</p>
                 <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
                     <!-- Champ Nom -->
                     <div class="mb-3">
@@ -58,8 +59,8 @@
                     </div>
                 </form>
                 <!-- Afficher les messages de succès ou d'erreur -->
-                 <div *ngIf="successMessage" class="alert alert-success mt-3 text-center">{{ successMessage }}</div>
-                 <div *ngIf="errorMessage" class="alert alert-danger mt-3 text-center">{{ errorMessage }}</div>
+                 <div *ngIf="successMessage" role="status" class="alert alert-success mt-3 text-center">{{ successMessage }}</div>
+                 <div *ngIf="errorMessage" role="alert" class="alert alert-danger mt-3 text-center">{{ errorMessage }}</div>
                 </div>
             </div>
         </div>

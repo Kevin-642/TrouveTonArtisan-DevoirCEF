@@ -19,22 +19,13 @@ import { DetailArtisanComponent } from './detail-artisan/detail-artisan.componen
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ListeArtisansComponent } from './liste-artisans/liste-artisans.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
-import { ArtisansDataServiceService } from './artisans-data-service.service';
 import { RechercheResultsComponent } from './recherche-results/recherche-results.component';
 
 @NgModule({
+  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule, FormsModule],
   declarations: [
-  ],
-  imports: [
     RechercheResultsComponent,
     PageNotFoundComponent,
-    BrowserModule,
-    AppRoutingModule,
-    //formuaire
-    //formuaire
-    ReactiveFormsModule,
-    //Nav'Recherche'
-    FormsModule,
     ListeArtisansComponent,
     AppComponent,
     HomeComponent,
@@ -51,6 +42,6 @@ import { RechercheResultsComponent } from './recherche-results/recherche-results
     TopArtisanPipe,
     DetailArtisanComponent
   ],
-  providers: [ArtisansDataServiceService]
+  bootstrap: [AppComponent]
 })
 export class AppModule { }

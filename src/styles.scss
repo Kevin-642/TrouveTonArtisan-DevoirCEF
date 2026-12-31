@@ -1,6 +1,7 @@
 @font-face {
     font-family: "Graphik";
-    src: url("/src/assets/Fonts/Graphik/Graphik-Regular.otf");
+    font-display: swap;
+    src: url("./assets/Fonts/Graphik/Graphik-Regular.otf");
 }
 * {
     margin: 0;
@@ -11,3 +12,6 @@
 body {
     background-color: #f1f8fc;
 }
+
+img { max-width: 100%; height: auto; }
+.card, h1 { overflow-wrap: anywhere; }

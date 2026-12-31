@@ -35,5 +35,14 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "@angular/build": {
+      "vite": "^7.3.8"
+    },
+    "http-proxy-middleware@3": "^3.0.11",
+    "semver@7": "^7.8.6",
+    "terser@5": "^5.51.3",
+    "websocket-driver@0.7": "^0.8.3"
   }
 }

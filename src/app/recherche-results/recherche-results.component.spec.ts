@@ -1,3 +1,4 @@
+import { AppModule } from '../app.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RechercheResultsComponent } from './recherche-results.component';
@@ -7,9 +8,7 @@ describe('RechercheResultsComponent', () => {
   let fixture: ComponentFixture<RechercheResultsComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [RechercheResultsComponent]
-    })
+    await TestBed.configureTestingModule({ imports: [AppModule] })
     .compileComponents();
     
     fixture = TestBed.createComponent(RechercheResultsComponent);

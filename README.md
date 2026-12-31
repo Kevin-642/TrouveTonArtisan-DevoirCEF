@@ -1,28 +1,37 @@
-# TrouveTonArtisan1
+# Trouve ton artisan
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.8.
+Projet pédagogique réalisé dans le cadre de la formation Développeur web et web mobile du Centre Européen de Formation (CEF). Créé avec Angular CLI 17.3.8, le site a été modernisé en décembre 2026 sur la branche Angular 20.3 existante.
 
-## Development server
+L’annuaire présente 17 artisans d’Auvergne-Rhône-Alpes. L’accueil met en avant trois profils. La navigation permet de parcourir quatre catégories et de rechercher un nom, une spécialité ou une ville, avec ou sans accents.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+**Le contact est une simulation locale.** Aucun courriel ne part. Les coordonnées et descriptions proviennent de l’exercice.
 
-## Code scaffolding
+## Démarrage
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Utiliser Node.js 24 et npm 11. Depuis la racine du dépôt, lancer les commandes suivantes puis ouvrir [le site local](http://localhost:4200).
 
-## Build
+```sh
+npm ci
+npm start
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Vérifications
 
-## Running unit tests
+```sh
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
+npm ls cross-spawn
+npm audit
+npm audit --omit=dev
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Les tests Karma nécessitent Chrome. Aucun script de lint n’est configuré. Le build produit les fichiers statiques dans `dist/trouve-ton-artisan1/browser`. Pour ouvrir directement une fiche, le serveur doit rediriger les routes Angular vers `index.html`.
 
-## Running end-to-end tests
+## Organisation
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- `src/app/app.module.ts` et `app-routing.module.ts` assurent le démarrage et le routage.
+- `src/app/artisans-data-service.service.ts` contient le catalogue utilisé par l’application.
+- `src/assets` contient les images et les polices. Bootstrap est installé par npm. Des icônes Font Awesome proviennent de cdnjs.
+- `Annexe` réunit les données de référence, maquettes et captures pédagogiques.
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
-# TrouveTonArtisan
+Consulter le [rapport de décembre 2026](AUDIT.md) pour les résultats, limites et alertes npm restantes.

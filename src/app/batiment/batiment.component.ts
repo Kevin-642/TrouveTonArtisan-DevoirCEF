@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { artisan, ArtisansDataServiceService } from '../artisans-data-service.service';
 
 @Component({
+  standalone: false,
   selector: 'app-batiment',
   templateUrl: './batiment.component.html',
   styleUrl: './batiment.component.scss'

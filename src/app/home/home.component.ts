@@ -5,6 +5,7 @@ import { artisan, ArtisansDataServiceService } from '../artisans-data-service.se
 
 
 @Component({
+  standalone: false,
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'

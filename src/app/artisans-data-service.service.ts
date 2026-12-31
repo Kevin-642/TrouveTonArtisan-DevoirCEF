@@ -247,15 +247,17 @@ export class ArtisansDataServiceService {
   getTopArtisans(): artisan[] {
     return this.artisans.filter(artisan => artisan.top) //filtre les artisans avec top = true
     .sort((a, b) => parseFloat(b.note) - parseFloat(a.note)) //converti la note en nombre
-    .slice(0.3);
+    .slice(0, 3);
   }
   //recherche
   searchArtisans(query: string) {
-    query = query.toLowerCase();
+    const normalize = (value: string) => value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    query = normalize(query);
+    if (!query) return of<artisan[]>([]);
     return of ( this.artisans.filter (artisan =>
-      artisan.name.toLowerCase().includes(query) ||
-      artisan.specialty.toLowerCase().includes(query) ||
-      artisan.location.toLowerCase().includes(query)
+      normalize(artisan.name).includes(query) ||
+      normalize(artisan.specialty).includes(query) ||
+      normalize(artisan.location).includes(query)
     )
   );
   }
